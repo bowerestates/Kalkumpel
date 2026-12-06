@@ -31,6 +31,6 @@ The updated Supabase SDK exposed nullable JSON type casts in profile synchroniza
 
 ## Source delivery
 
-Upload the complete current safe web source/configuration/assets/tests and documentation to `bowerestates/Kalkumpel/main`, preserving unrelated historical files. Exclude credentials, `.env`, caches, generated route/build output, dependency folders and repository metadata. Verify every delivered file against a fresh remote Git blob fingerprint; record the result in `tasks.md`.
+Delivered all 200 current safe web source/configuration/assets/tests and documentation files to `bowerestates/Kalkumpel/main` in commit `8ffa8f9324644034d2aa1a90964cccc100a8a307`; all 200 matched fresh remote Git blob fingerprints. Unrelated historical files are preserved. Credentials, `.env`, caches, generated route/build output, dependency folders and repository metadata are excluded. This result and the completion ledger are saved in a follow-up documentation delivery and reverified against the final remote head.
 
 How to retest: open Heute → Wasserkonsum, add water and reload; Erfassen → Foto, upload a clear meal, review and save; confirm the diary entry and score. Test on a disposable identity to avoid altering personal records.
