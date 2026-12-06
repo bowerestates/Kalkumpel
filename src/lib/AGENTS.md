@@ -1,0 +1,1 @@
+- AI calls resolve their provider via resolveAiProvider() in meal-ai.server.ts (Lovable gateway default, direct OpenAI via env); scans for web and native share runMealScan; why: switch providers without touching callers and keep one quota path.

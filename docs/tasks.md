@@ -606,3 +606,15 @@ Verified: all four real UI edits, dependent previews, invalid rejection, cancel 
 - [x] Verified in the browser: no "Verbraucherstreitbeilegung" heading and no arbitration sentence remain, 0 highlighted marks on the page — the Impressum is placeholder-free, no page errors. 94 tests pass, typecheck clean, build OK.
 
 - [x] 17 Nov 2026 — Welcome direct view mode: `/?ansicht=true` shows the start screen without redirecting onboarded users; link "Startbildschirm ansehen" under Profil → Einstellungen → Darstellung with "Zurück zur App" button. Typecheck clean, browser-tested.
+
+## Connection and complete source audit — 6 Dec 2026
+- [x] GitHub access works. Initially all ten docs and twelve current Supabase files matched, but the current web source was missing (161 src files); full-source backup was not current.
+- [x] Correct profile sync's required JSON typing and nullable delayed-owner ID narrowing; 94 regression tests pass, preview build OK. No consent/targets/permissions changed.
+- [x] Live disposable anonymous identity: profile and 250 ml water saved in the actual app, read from Supabase, then restored through the UI after local-store clearing. Private meal upload/signed read/delete passed; non-Pro progress upload denied.
+- [x] OpenAI gpt-4o-mini standard endpoint, USDA and Open Food Facts responded. Native plated-meal scan returned 200 with three items and 1/3 usage; absent token rejected. Real web photo → review → score → diary saved, with entry/score/private photo read back from Supabase. Audit test identities/rows/photos removed, existing user data untouched.
+- [x] Production ledger matches ten local migrations; ten public tables have RLS, six functions and both private 10 MiB buckets present. No schema changes, migration repair, rebuild or Edge Function deployment performed.
+- [ ] Upload all current safe web source/configuration/assets/tests plus updated docs to GitHub and verify every delivered file against fresh remote fingerprints; preserve historical repository files, exclude secrets/caches/generated output.
+- [ ] Upcoming security implementation: require verified callers on web analysis and scoring; make scan accounting atomic and error-checked. Current `runMealScan` still skips verification with a null token and reads/upserts counts separately. Native-route token verification alone does not close these risks.
+- [ ] Upcoming resilience/verification: large-history pagination and sync error handling; paid-Pro photo lifecycle, referral redemption, full app deletion, isolated rebuild, published/native integrations and legal/provider contracts remain unverified/deferred.
+
+**Completed:** live connection/source audit and profile-sync correction. **How to test:** Heute → Wasserkonsum → add/reload; Erfassen → Foto → upload a clear meal → review/Eintragen → confirm diary and score. **Next:** finish verified source delivery, then address the separate authentication/atomic-quota launch risks. Evidence and limitations: [Connection-audit.md](Connection-audit.md).

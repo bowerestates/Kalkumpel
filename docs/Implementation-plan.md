@@ -1,5 +1,8 @@
 # Kalkumpel — Implementation Plan (Web)
 
+## Current verification checkpoint — 6 Dec 2026
+[Connection-audit.md](Connection-audit.md) supersedes historical verification claims below: anonymous profile/water sync and restoration, private meal storage, web photo-to-score-to-diary and native scans passed live; OpenAI/USDA/Open Food Facts responded. Required profile JSON casts are non-null and owner IDs are narrowed for delayed writes. All 94 tests pass and the preview is clean. No production migration was needed. Web analysis/scoring caller verification, atomic quota accounting, large-history/error-resilient sync and paid-Pro lifecycle remain open. The current web source must be backed up alongside docs and Supabase source; historical native files remain reference-only.
+
 ## Privacy/operator checkpoint — 13 Nov 2026
 Privacy contact is Gordon Rae, kalkumpel@outlook.com; former Hotmail contact and telephone are absent from Datenschutz. Requested DPO/EU-representative, provider-log, lawful-basis review and per-recipient transfer checklist copy is removed; removing text does not establish that those legal obligations are resolved. Impressum is unchanged.
 

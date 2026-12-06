@@ -1,5 +1,12 @@
 # Current task
 
+## Connection and source audit — 6 Dec 2026
+- [ ] Verify GitHub access, current app source, documentation and Supabase files; upload current safe source and verify remote matches.
+- [x] Check live anonymous identity, owner profile read/write, private storage, OpenAI and food-data services; record failures and unverified flows.
+- [x] Correct the profile-sync type error and run regression tests; compare production schema/migration ledger without rebuilding or changing existing production data.
+- [x] Record evidence and remaining launch risks in docs/tasks.md and docs/Connection-audit.md.
+- [ ] Separate next implementation: web caller verification, atomic/error-checked scan quota, sync pagination/resilience; paid-Pro/native/contract checks require further setup or approval.
+
 ## Privacy section revisions — 13 Nov 2026
 - [x] Updated supplied contact/removal/AI-transfer sections and GA4 disclosure for Gordon's Framer website; separately scoped actual Lovable development publication statistics.
 - [x] Verified privacy text/links/back navigation and phone fit with no page errors; updated affected documentation, uploaded and verified exact GitHub matches.

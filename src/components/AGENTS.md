@@ -1,0 +1,1 @@
+- LegalPage renders reviewed-draft placeholders and HTTPS links, with dictionary-sourced privacy content read at render time; why: preserves language selection and visibly distinguishes unconfirmed legal details.

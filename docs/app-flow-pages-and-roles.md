@@ -1,5 +1,8 @@
 # Kalkumpel — App Flow, Pages & Roles (Web)
 
+## Current flow verification — 6 Dec 2026
+Actual anonymous-device UI save/readback passed for water/profile restoration and photo → nutrition review → meal score → diary → Supabase entry/photo metadata. Native scans require a verified bearer; successful authenticated tests do not fix the remaining nullable-token web path or unauthenticated scoring handler. Current devices use no email/account sign-in. Progress uploads require server-granted Pro; non-Pro rejection was tested, paid lifecycle was not. Legal pages no longer show draft banners; privacy remains 12 collapsible green headings. See [Connection-audit.md](Connection-audit.md) for evidence and limits; older flow blocks below are dated history, not new launch approvals.
+
 ## Privacy/operator checkpoint — 13 Nov 2026
 Privacy contact is Gordon Rae, kalkumpel@outlook.com; former Hotmail contact and telephone are absent from Datenschutz. Requested DPO/EU-representative, provider-log, lawful-basis review and per-recipient transfer checklist copy is removed; removing text does not establish that those legal obligations are resolved. Impressum is unchanged.
 

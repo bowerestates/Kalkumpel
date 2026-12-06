@@ -1,84 +1,43 @@
-# Kalkumpel 📸🍽️
+# Kalkumpel
 
-**Snap a photo of your meal, get an instant calorie & macro estimate, and track your day.**
-A production-grade mobile calorie tracker built with Expo (SDK 54) and Supabase — cloud-synced, offline-capable, and RLS-secured per user.
+Build the Kalkumpel calorie and nutrition tracking web app with the entire user interface in native German (friendly "Du" tone, no technical jargon, clean and simple language, with code and backend in English).
 
-> Built end-to-end in collaboration with **Claude Code**. See [`CLAUDE.md`](CLAUDE.md) for the full architecture write-up.
+Key requirements:
+1. Onboarding Flow:
+- Welcome screen with Kalkumpel branding (mint/emerald flame logo and dark teal styling)
+- Multi-step questionnaire: primary goal (weight loss, muscle gain, maintenance), gender, age, height, current weight, target weight, activity level, dietary preferences, and timeline/pace
+- Interactive calculation & reveal screen calculating personalized daily calorie target and macronutrient split (protein, carbs, fat)
+- Feature highlights and social proof / review cards
+- Paywall / subscription preview screen (monthly and annual options with free trial highlight)
 
----
+2. Core App & Dashboard:
+- Main daily dashboard showing remaining calories, consumed calories, and progress rings for calories and macros (protein, carbs, fats)
+- Meal logging interface: AI meal photo scanner simulation / upload, manual entry, and barcode search
+- Daily food log grouped by meals (Frühstück, Mittagessen, Abendessen, Snacks)
+- Streak tracker and weight progress logging
+- Settings page with language preference toggle (German default, optional English) and profile management
 
-## Screenshots
+Design:
+- Mobile-first responsive app shell matching a clean, modern iOS fitness app look
+- Brand colors: Emerald accent (#10B981), dark teal/slate backgrounds, crisp typography, accessible high-contrast cards
 
-| Today | Progress | Settings |
-|:---:|:---:|:---:|
-| ![Today](assets/screenshots/today.png) | ![Progress](assets/screenshots/progress.png) | ![Settings](assets/screenshots/settings.png) |
+This project was built with [Lovable](https://lovable.dev).
 
-| Sign in | Onboarding |
-|:---:|:---:|
-| ![Login](assets/screenshots/login.png) | ![Onboarding](assets/screenshots/onboarding.png) |
+## Build with Lovable
 
----
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/702ddd70-4b4d-47e4-a395-a1484d81b5b7).
 
-## Features
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-- **AI photo → nutrition** — point the camera at a meal; an Anthropic-backed vision model returns calories, protein, carbs, and fat, which you can review and edit before logging.
-- **Calorie & macro rings** — a Cal AI-style dashboard with animated progress rings for the day's goals.
-- **Streaks** — a logging streak recomputed from your history (pure, unit-tested logic).
-- **Body-weight progress** — log your weight and watch the trend on a 90D / 6M / 1Y / ALL line chart.
-- **Personalized plan** — onboarding computes recommended calories & macros via Mifflin-St Jeor BMR, FAO/WHO activity multipliers, ISSN protein, and IOM AMDR ranges.
-- **Cloud sync + offline** — everything persists to Supabase and is cached with TanStack Query, so screens render instantly (even offline) and revalidate in the background.
-- **Full auth** — email/password and Google OAuth, password reset via in-app OTP, and self-service account deletion (server-side cascade).
+## Development
 
-## Tech stack
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
-- **App** — [Expo SDK 54](https://docs.expo.dev/versions/v54.0.0/), Expo Router (file-based routing), React Native, TypeScript (strict), React Compiler.
-- **State/data** — [TanStack Query](https://tanstack.com/query) with AsyncStorage persistence.
-- **Backend** — [Supabase](https://supabase.com): Postgres + Row-Level Security, Auth, Storage (private meal-photo bucket), and Edge Functions.
-- **AI** — Anthropic Claude, called through a Supabase **Edge Function proxy** so the API key never ships in the client bundle.
-- **UI** — Reanimated, SVG progress rings, a light-only Cal AI-inspired design system.
-
-## Architecture at a glance
-
-Camera → AI nutrition estimate → review/edit → log. All CRUD flows through a single data boundary (`lib/entries.ts`) backed by Supabase with per-user RLS; screens never touch `supabase.from(...)` directly. The session lives in encrypted secure storage; reads are cached and revalidated on focus.
-
-The full architecture — provider stack, the three-state auth/onboarding gate, the data layer, and the database schema/migrations — is documented in [`CLAUDE.md`](CLAUDE.md).
-
-## Getting started
-
-```bash
-git clone <this-repo>
-cd kalkumpel
-npm install
-
-cp .env.example .env   # fill in your Supabase URL + anon key
-npm start              # press i / a / w for iOS / Android / web
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
 ```
-
-### Environment
-
-`.env` (see [`.env.example`](.env.example)) needs the public Supabase values, read at bundle time:
-
-- `EXPO_PUBLIC_SUPABASE_URL`
-- `EXPO_PUBLIC_SUPABASE_ANON_KEY` — the anon key is public by design (protected by RLS).
-
-> **The Anthropic key is never a client env var.** The AI call is proxied by the `analyze-meal` Edge Function, which holds `ANTHROPIC_API_KEY` as a **server-side Supabase secret** (`supabase secrets set ANTHROPIC_API_KEY=…`).
-
-### Supabase (local)
-
-```bash
-supabase start        # boot the local stack (Docker)
-supabase db reset     # apply migrations from scratch
-```
-
-### Tests
-
-Two pure-logic specs run directly under `tsx` (no framework):
-
-```bash
-npx tsx lib/streak.test.ts          # streak rules
-npx tsx lib/nutrition-plan.test.ts  # calorie/macro plan math
-```
-
-## License
-
-[MIT](LICENSE) © 2026 Roi Izchak

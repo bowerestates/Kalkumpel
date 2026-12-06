@@ -1,5 +1,7 @@
 # Kalkumpel Supabase source checkpoint — 2 November 2026
 
+Rechecked 6 December 2026: the ten local migration versions match production's ledger; all ten public tables have RLS, six public functions and both private 10 MiB buckets are present. The twelve existing Supabase source files matched GitHub before this README update. No production schema/data rebuild or function deployment was performed. Live anonymous sync and private meal storage were checked with disposable test records; see [Connection-audit.md](../docs/Connection-audit.md). The current web source is now included in the source-delivery scope, unlike the original Supabase-only checkpoint below. Atomic quota and web caller-verification work remains open.
+
 This folder contains the current web project's `config.toml` and ten saved October 2026 migrations, copied unchanged from the Lovable project. The configuration identifies Gordon's connected Supabase project; it is not an export of the project's hosted settings.
 
 ## Migration histories

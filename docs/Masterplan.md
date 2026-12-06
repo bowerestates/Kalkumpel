@@ -1,5 +1,8 @@
 # Kalkumpel — Masterplan (Web)
 
+## Current verification checkpoint — 6 Dec 2026
+See [Connection-audit.md](Connection-audit.md) for live anonymous profile/water save-and-restore, private meal storage, actual web/native OpenAI scans, food providers and source reconciliation. Profile JSON typing is corrected; no database or product rules changed. Earlier account/preview/draft and security-status statements below are historical checkpoints: current identity is anonymous-only, privacy has 12 collapsible green headers, legal banners/placeholders were removed without legal approval, and private progress-photo code exists but paid-Pro lifecycle remains unverified. Full web quota/caller hardening is still open despite successful authenticated scans. GitHub previously held docs/Supabase but not the current web source; full-source delivery is recorded in tasks.md. Production must not be rebuilt from the combined historical migration folder.
+
 ## Privacy/operator checkpoint — 13 Nov 2026
 Privacy contact is Gordon Rae, kalkumpel@outlook.com; former Hotmail contact and telephone are absent from Datenschutz. Requested DPO/EU-representative, provider-log, lawful-basis review and per-recipient transfer checklist copy is removed; removing text does not establish that those legal obligations are resolved. Impressum is unchanged.
 
